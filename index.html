@@ -38,6 +38,28 @@
         letter-spacing: 0.08em;
         color: var(--muted);
       }
+      h2 + * { margin-top: 0; }
+      .card + h2 { margin-top: 40px; }
+      .elsewhere {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 480px) {
+        .elsewhere { grid-template-columns: 1fr; }
+      }
+      .elsewhere a {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.15s;
+      }
+      .elsewhere a:hover { border-color: var(--accent); }
+      .elsewhere strong { display: block; font-size: 15px; font-weight: 600; }
+      .elsewhere span { color: var(--muted); font-size: 13px; }
       .card {
         display: block;
         padding: 20px;
@@ -93,8 +115,23 @@
         </div>
       </div>
 
+      <h2>Elsewhere</h2>
+
+      <div class="elsewhere">
+        <a href="https://space.bilibili.com/2455068">
+          <strong>Bilibili</strong>
+          <span>视频 · doraemonls</span>
+        </a>
+        <a href="https://weibo.com/syyzls">
+          <strong>微博</strong>
+          <span>随手记录</span>
+        </a>
+      </div>
+
       <footer>
         <a href="https://github.com/Doraemonls">GitHub</a>
+        <a href="https://space.bilibili.com/2455068">Bilibili</a>
+        <a href="https://weibo.com/syyzls">微博</a>
       </footer>
     </main>
   </body>
