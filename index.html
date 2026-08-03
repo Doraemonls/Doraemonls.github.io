@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Doraemonls</title>
-    <meta name="description" content="I build small games and internal tooling. Vue, TypeScript, and a fair amount of CI/CD." />
+    <title>世界杯消消乐 · WorldCup Match-3</title>
+    <meta name="description" content="An offline 8×8 match-3 game with all 48 teams of the 2026 FIFA draw. Cascading combos, fury multipliers, gold-flag ultimates and penalty shootouts." />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://doraemonls.github.io/" />
-    <meta property="og:title" content="Doraemonls" />
-    <meta property="og:description" content="I build small games and internal tooling. Vue, TypeScript, and a fair amount of CI/CD." />
+    <meta property="og:title" content="世界杯消消乐 · WorldCup Match-3" />
+    <meta property="og:description" content="An offline 8×8 match-3 game with all 48 teams of the 2026 FIFA draw." />
 
     <style>
       :root {
@@ -19,6 +19,7 @@
         --text: #e6e9ee;
         --muted: #98a2b0;
         --accent: #4ade80;
+        --gold: #fbbf24;
       }
       * { box-sizing: border-box; }
       body {
@@ -28,60 +29,106 @@
         color: var(--text);
         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
       }
-      main { max-width: 640px; margin: 0 auto; }
-      h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
-      .tagline { margin: 0 0 40px; color: var(--muted); }
+      main { max-width: 680px; margin: 0 auto; }
+
+      /* ---- hero ---- */
+      .kicker {
+        margin: 0 0 12px;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em; }
+      h1 small { display: block; font-size: 17px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+      .lede { margin: 0 0 28px; color: var(--muted); font-size: 17px; }
+
+      .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+      .cta a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        color: var(--text);
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .cta a.primary { background: var(--accent); border-color: var(--accent); color: #0b1f14; }
+      .cta a.primary:hover { background: #6ee79a; }
+      .cta a.ghost:hover { border-color: var(--muted); }
+      .cta svg { width: 17px; height: 17px; }
+
       h2 {
-        margin: 0 0 16px;
+        margin: 0 0 20px;
         font-size: 13px;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--muted);
       }
-      h2 + * { margin-top: 0; }
-      .card + h2 { margin-top: 40px; }
-      .elsewhere {
+
+      /* ---- feature grid ---- */
+      .features {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: 14px;
+        margin-bottom: 56px;
       }
-      @media (max-width: 480px) {
-        .elsewhere { grid-template-columns: 1fr; }
-      }
-      .elsewhere a {
-        padding: 14px 16px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: var(--card);
-        text-decoration: none;
-        color: inherit;
-        transition: border-color 0.15s;
-      }
-      .elsewhere a:hover { border-color: var(--accent); }
-      .elsewhere strong { display: block; font-size: 15px; font-weight: 600; }
-      .elsewhere span { color: var(--muted); font-size: 13px; }
-      .card {
-        display: block;
+      @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+      .feature {
         padding: 20px;
         border: 1px solid var(--line);
         border-radius: 10px;
         background: var(--card);
-        text-decoration: none;
-        color: inherit;
-        transition: border-color 0.15s;
       }
-      .card:hover { border-color: var(--accent); }
-      .card h3 { margin: 0 0 6px; font-size: 18px; }
-      .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
-      .tags { color: var(--muted); font-size: 13px; }
-      .links { margin-top: 14px; display: flex; gap: 16px; font-size: 14px; }
-      .links a { color: var(--accent); text-decoration: none; }
-      .links a:hover { text-decoration: underline; }
+      .feature .icon {
+        width: 34px; height: 34px;
+        display: grid; place-items: center;
+        border-radius: 8px;
+        background: #1f242c;
+        margin-bottom: 12px;
+      }
+      .feature .icon svg { width: 19px; height: 19px; stroke: var(--accent); }
+      .feature .icon.is-gold svg { stroke: var(--gold); }
+      .feature h3 { margin: 0 0 5px; font-size: 15px; }
+      .feature p { margin: 0; font-size: 14px; color: var(--muted); }
+
+      /* ---- spec strip ---- */
+      .specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 56px;
+      }
+      .specs div {
+        flex: 1 1 130px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        text-align: center;
+      }
+      .specs b { display: block; font-size: 22px; letter-spacing: -0.01em; }
+      .specs span { font-size: 12.5px; color: var(--muted); }
+
+      .stack { margin-bottom: 56px; color: var(--muted); font-size: 14.5px; }
+      .stack code {
+        color: var(--text);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 2px 7px;
+        font-size: 13px;
+      }
+
       footer {
-        margin-top: 48px;
         padding-top: 24px;
         border-top: 1px solid var(--line);
         display: flex;
+        flex-wrap: wrap;
         gap: 20px;
         font-size: 14px;
       }
@@ -92,41 +139,117 @@
 
   <body>
     <main>
-      <h1>Doraemonls</h1>
-      <p class="tagline">
-        I build small games and internal tooling — Vue, TypeScript, and a fair
-        amount of CI/CD. Working in English and Chinese.
+      <p class="kicker">Playable now &middot; runs in your browser</p>
+
+      <h1>
+        世界杯消消乐
+        <small>WorldCup Match-3 — an offline football puzzle</small>
+      </h1>
+
+      <p class="lede">
+        Pick your national team, then out-score the opponent on an 8&times;8 board
+        before the whistle. Match three flags to attack, chain cascades for
+        combos, and take it to penalties if you finish level.
       </p>
 
-      <h2>Projects</h2>
+      <div class="cta">
+        <a class="primary" href="https://doraemonls.github.io/worldcup-match3/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          Play now
+        </a>
+        <a class="ghost" href="https://github.com/Doraemonls/worldcup-match3">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z" />
+          </svg>
+          Source code
+        </a>
+      </div>
 
-      <div class="card">
-        <h3>世界杯消消乐 · WorldCup Match-3</h3>
-        <p>
-          An 8&times;8 match-3 game with all 48 teams of the 2026 FIFA draw:
-          cascading combos, a fury skill bar, gold-flag ultimates and penalty
-          shootouts. Fully offline — no backend, no telemetry, scores live in
-          localStorage.
-        </p>
-        <div class="tags">Vue 3 · TypeScript · Vite</div>
-        <div class="links">
-          <a href="https://doraemonls.github.io/worldcup-match3/">Play &rarr;</a>
-          <a href="https://github.com/Doraemonls/worldcup-match3">Code &rarr;</a>
+      <h2>How it plays</h2>
+
+      <div class="features">
+        <div class="feature">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m12 7 4.5 3.3-1.7 5.3H9.2l-1.7-5.3z" />
+            </svg>
+          </div>
+          <h3>48 teams, 12 groups</h3>
+          <p>The official 2026 FIFA draw. Your opponent is auto-picked from another group so the flags never blur together.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2 4.5 13H11l-1 9 8.5-11H12z" />
+            </svg>
+          </div>
+          <h3>Cascades &amp; fury</h3>
+          <p>Falling tiles re-trigger matches, each combo pitched a note higher. Three charges and every goal counts double.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon is-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 21V4c4-2 8 2 12 0v10c-4 2-8-2-12 0" />
+            </svg>
+          </div>
+          <h3>Gold-flag ultimates</h3>
+          <p>A golden tile drops mid-match. Clear it to steal goals, buy seconds, blast a 3&times;3, or set the opponent back.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8h18v9H3z" />
+              <path d="M7 17V8M17 17V8" />
+              <circle cx="12" cy="12.5" r="1.6" />
+            </svg>
+          </div>
+          <h3>Penalty shootouts</h3>
+          <p>Level at full time? It goes to penalties — keep matching, and the first side to five spot-kicks takes the win.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3.5 2" />
+            </svg>
+          </div>
+          <h3>60-second matches</h3>
+          <p>One minute a game. Big clears buy extra time, so a hot streak keeps itself alive.</p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9M3 12h18" />
+              <path d="M8 21h8M12 17v4" />
+              <path d="M5.5 16.5A9 9 0 0 0 12 21a9 9 0 0 0 6.5-4.5" />
+            </svg>
+          </div>
+          <h3>Entirely offline</h3>
+          <p>No account, no backend, no tracking. Load it once and your history stays in the browser.</p>
         </div>
       </div>
 
-      <h2>Elsewhere</h2>
+      <h2>At a glance</h2>
 
-      <div class="elsewhere">
-        <a href="https://space.bilibili.com/2455068">
-          <strong>Bilibili</strong>
-          <span>视频 · doraemonls</span>
-        </a>
-        <a href="https://weibo.com/syyzls">
-          <strong>微博</strong>
-          <span>随手记录</span>
-        </a>
+      <div class="specs">
+        <div><b>48</b><span>national teams</span></div>
+        <div><b>8&times;8</b><span>board</span></div>
+        <div><b>60s</b><span>per match</span></div>
+        <div><b>0</b><span>servers involved</span></div>
       </div>
+
+      <p class="stack">
+        Built with <code>Vue 3</code> <code>TypeScript</code> <code>Vite</code> —
+        a static bundle deployed straight to GitHub Pages.
+      </p>
 
       <footer>
         <a href="https://github.com/Doraemonls">GitHub</a>
