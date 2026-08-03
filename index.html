@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shuang Liang — Doraemonls</title>
+    <meta name="description" content="I build small games and internal tooling. Vue, TypeScript, and a fair amount of CI/CD." />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://doraemonls.github.io/" />
+    <meta property="og:title" content="Shuang Liang — Doraemonls" />
+    <meta property="og:description" content="I build small games and internal tooling. Vue, TypeScript, and a fair amount of CI/CD." />
+
+    <style>
+      :root {
+        --bg: #0f1216;
+        --card: #171b21;
+        --line: #262c34;
+        --text: #e6e9ee;
+        --muted: #98a2b0;
+        --accent: #4ade80;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 64px 24px 96px;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      main { max-width: 640px; margin: 0 auto; }
+      h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+      .tagline { margin: 0 0 40px; color: var(--muted); }
+      h2 {
+        margin: 0 0 16px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .card {
+        display: block;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.15s;
+      }
+      .card:hover { border-color: var(--accent); }
+      .card h3 { margin: 0 0 6px; font-size: 18px; }
+      .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+      .tags { color: var(--muted); font-size: 13px; }
+      .links { margin-top: 14px; display: flex; gap: 16px; font-size: 14px; }
+      .links a { color: var(--accent); text-decoration: none; }
+      .links a:hover { text-decoration: underline; }
+      footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+      }
+      footer a { color: var(--muted); text-decoration: none; }
+      footer a:hover { color: var(--text); }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Shuang Liang</h1>
+      <p class="tagline">
+        I build small games and internal tooling — Vue, TypeScript, and a fair
+        amount of CI/CD. Working in English and Chinese.
+      </p>
+
+      <h2>Projects</h2>
+
+      <div class="card">
+        <h3>世界杯消消乐 · WorldCup Match-3</h3>
+        <p>
+          An 8&times;8 match-3 game with all 48 teams of the 2026 FIFA draw:
+          cascading combos, a fury skill bar, gold-flag ultimates and penalty
+          shootouts. Fully offline — no backend, no telemetry, scores live in
+          localStorage.
+        </p>
+        <div class="tags">Vue 3 · TypeScript · Vite</div>
+        <div class="links">
+          <a href="https://doraemonls.github.io/worldcup-match3/">Play &rarr;</a>
+          <a href="https://github.com/Doraemonls/worldcup-match3">Code &rarr;</a>
+        </div>
+      </div>
+
+      <footer>
+        <a href="https://github.com/Doraemonls">GitHub</a>
+        <!-- TODO: add your email / LinkedIn here, or delete this comment.
+             <a href="mailto:you@example.com">Email</a>
+             <a href="https://www.linkedin.com/in/your-handle/">LinkedIn</a> -->
+      </footer>
+    </main>
+  </body>
+</html>
