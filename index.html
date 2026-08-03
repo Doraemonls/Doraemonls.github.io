@@ -120,6 +120,7 @@
 
   .enter { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--accent); text-shadow: 0 0 8px rgba(0,255,65,0.45); }
   .tile:hover .enter { text-decoration: underline; }
+  .tile + .tile { margin-top: 14px; }
 
   /* ---- links ---- */
   nav { margin-top: 40px; display: grid; gap: 8px; }
@@ -154,7 +155,7 @@
   <p class="prompt"><b>doraemonls</b>@github:~$ ls ./projects<span class="caret"></span></p>
 
   <h1>DORAEMONLS</h1>
-  <p class="lead">// small things that run in a browser</p>
+  <p class="lead">// personal exploration — things I build to find out how</p>
 
   <a class="tile" href="https://doraemonls.github.io/worldcup-match3/">
     <span class="tag">Project 01 · Live</span>
@@ -175,6 +176,30 @@
       <span class="pill">Vue 3</span>
       <span class="pill">TypeScript</span>
       <span class="pill">Runs offline</span>
+    </div>
+
+    <div class="enter">[ ENTER ]</div>
+  </a>
+
+  <a class="tile" href="https://github.com/Doraemonls/ImgForge">
+    <span class="tag">Project 02 · Open source</span>
+    <h3>ImgForge <span>/ generate + evaluate with LLMs</span></h3>
+    <p>
+      Batch-generate images from a prompt file, then have a <em>vision model score
+      every one</em> and keep only what passes. Built after hand-picking AI art got
+      old — it QA'd the stadium backgrounds in Project 01.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><div class="n">6</div><div class="l">QA checks</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">models in the loop</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">command</div></div>
+    </div>
+
+    <div class="pills">
+      <span class="pill">Python</span>
+      <span class="pill">MIT</span>
+      <span class="pill">pip install</span>
     </div>
 
     <div class="enter">[ ENTER ]</div>
