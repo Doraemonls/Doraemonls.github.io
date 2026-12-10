@@ -1,0 +1,64 @@
+{
+  "_comment": "Words and layout choices for the blog. Blog styling lives in scripts/theme/blog.css; the shared palette is in scripts/theme/tokens.css. Run python scripts/build_blog.py after editing.",
+  "site": {
+    "brand": "Doraemonls",
+    "footer_year": "2026",
+    "footer_note": "Hosted on GitHub Pages",
+    "nav_home": "主页",
+    "nav_blog": "博客"
+  },
+  "list_page": {
+    "title": "博客",
+    "posts_label": "全部文章，按时间从新到旧",
+    "html_title": "博客 — Doraemonls",
+    "description": "Doraemonls 的博客：随笔、照片、影评和学习笔记。"
+  },
+  "cards_demo": {
+    "_comment": "Plan M3 option L2 (card wall). Written to preview/blog-list-cards.html for comparison with the L1 timeline at blog/index.html.",
+    "html_title": "博客 · 卡片墙方案（demo）— Doraemonls",
+    "switch_label": "列表方案 demo",
+    "l1": "L1 · 连续文章列表",
+    "l2": "L2 · 卡片墙",
+    "switch_note": "同一批文章，换一种排法。",
+    "excerpt_chars": 56
+  },
+  "post_page": {
+    "nav_label": "文章导航",
+    "back_label": "← 全部文章",
+    "older_label": "← 上一篇",
+    "newer_label": "下一篇 →",
+    "top_label": "回到顶部 ↑",
+    "photo_hint": "点图看原图"
+  },
+  "kinds": {
+    "photo": {
+      "label": "Photo walk · 照片散步",
+      "layout": "photo"
+    },
+    "review": {
+      "label": "Review · 影评",
+      "layout": "text"
+    },
+    "reading": {
+      "label": "Reading · 读书",
+      "layout": "text"
+    },
+    "notebook": {
+      "label": "Notebook · 学习笔记",
+      "layout": "text"
+    },
+    "diary": {
+      "label": "Diary · 随笔",
+      "layout": "text"
+    }
+  },
+  "category_kind": {
+    "猫猫玩单反": "photo",
+    "猫猫逛世界": "photo",
+    "猫眼看电影": "review",
+    "猫猫也读书": "reading",
+    "猫猫学IT": "notebook",
+    "猫猫在学习": "notebook"
+  },
+  "default_kind": "diary"
+}

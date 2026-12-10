@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL表达式 — Doraemonls 的博客</title>
+<meta name="description" content="EL表达式：Doraemonls 的旧博客文章，原发于 2010-09-18。">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body class="post-page">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<div class="site-bar">
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html" aria-label="Doraemonls 首页">Doraemonls<span class="brand-mark">.</span></a>
+    <nav class="top-nav" aria-label="主要导航">
+      <a href="../../index.html">主页</a>
+      <a href="../../blog/index.html" aria-current="page">博客</a>
+    </nav>
+  </header>
+</div>
+<main id="main-content">
+  <header class="post-header post-frame wrap" id="top">
+    <div class="post-heading">
+      <h1 id="post-title">EL表达式</h1>
+      <p class="post-date"><time datetime="2010-09-18">2010-09-18</time></p>
+    </div>
+  </header>
+
+  <div class="post-layout post-frame wrap">
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-back" href="../index.html#post-2010-09-18-sina-kuhn">← 全部文章</a>
+      <a class="post-nav-card prev" href="2010-09-18-sina-kuhi.html" rel="prev"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">J2EE学习之Servlet入门</span><time class="post-nav-date" datetime="2010-09-18">2010-09-18</time></a>
+      <a class="post-nav-card next" href="2010-09-26-sina-kyl9.html" rel="next"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">庐山游记（上）</span><time class="post-nav-date" datetime="2010-09-26">2010-09-26</time></a>
+      <a class="post-nav-top" href="#top">回到顶部 ↑</a>
+    </nav>
+    <article class="post" aria-labelledby="post-title">
+      <div class="prose">
+      <div>EL表达式是用来替代JSP页面中复杂的scriptlet代码的，以美元"$"开头（JSP
+      2.1之后也可以使用"#"开头），类似${expression}这样的代码行。EL表达式在JSP的静态文本中使用时相当于scriptlet表达式&lt;%=Java代码%&gt;（JSP
+      2.0之后支持）；用在标签中表示参数或者作为条件判断。EL表达式在JSP中默认是启用的，如果要禁用EL有两种方法：第一种在web.xml中作如下配置</div>
+      <div>&lt;jsp-config&gt;</div>
+      <div>&lt;jsp-property-group&gt;
+      &nbsp;&nbsp;</div>
+      <div>&lt;url-pattern&gt;*.jsp&lt;/url-pattern&gt;</div>
+      <div>&lt;el-ignored&gt;true&lt;/el-ignored&gt;</div>
+      <div>&lt;/jsp-config&gt;</div>
+      <div>第二种，在jsp中增加指令&lt;%@ page isELIgnored ="true"
+      %&gt;</div>
+      
+      <div>一、语法结构和运算符</div>
+      <div>EL表达式的语法结构是：${expression}</div>
+      <div>EL
+      提供.和[]两种运算符来存取数据。当要存取的属性名称中包含一些特殊字符，如.或?等并非字母或数字的符号，就一定要使用[]。例如：</div>
+      <div>${user.My-Name}应当改为${user["My-Name"] }</div>
+      <div>如果要动态取值时，就可以用[]来做，而.无法做到动态取值。例如：</div>
+      <div>${sessionScope.user[data]}中data 是一个变量</div>
+      <div>基本运算符</div>
+      <div>算术运算符有五个： 、-、*或$、/或div、%或mod</div>
+      <div>关系运算符有六个：==或eq、!=或ne、&lt;或lt、&gt;或gt、&lt;=或le、&gt;=或ge</div>
+      <div>逻辑运算符有三个：&amp;&amp;或and、||或or、!或not</div>
+      <div>其它运算符有三个：empty运算符、条件运算符、()运算符</div>
+      
+      <div>二、变量</div>
+      <div>2.1与范围有关的隐含对象</div>
+      <div>EL存取变量数据的方法很简单，例如：${username}。它的意思是取出某一范围中名称为username的变量。因为我们并没有指定哪一个范围的username，所以它会依序从Page、Request、Session、Application范围查找。假如途中找到username，就直接回传，不再继续找下去，但是假如全部的范围都没有找到时，就回传null。</div>
+      <div>属性范围在EL中的名称</div>
+      <div>Page
+      &nbsp; &nbsp; &nbsp;
+      &nbsp; &nbsp;
+      &nbsp;PageScope</div>
+      <div>Request
+      &nbsp; &nbsp; &nbsp;
+      &nbsp; RequestScope</div>
+      <div>Session
+      &nbsp; &nbsp; &nbsp;
+      &nbsp; SessionScope</div>
+      <div>Application
+      &nbsp; &nbsp; ApplicationScope</div>
+      <div>它们基本上就和JSP的pageContext、request、session和application一样。在EL中，这四个隐含对象只能用来取得范围属性值，即getAttribute(String
+      name)，却不能取得其他相关信息。例如：我们要取得session中储存一个属性username的值，可以利用下列方法：</div>
+      <div>session.getAttribute("username")&nbsp;</div>
+      <div>取得username的值，在EL中则使用下列方法</div>
+      <div>${sessionScope.username}</div>
+      <div>2.2与输入有关的隐含对象</div>
+      <div>param和paramValues，它们是EL中比较特别的隐含对象，paramValues用来获取同一个参数对应的多个值。例如我们要取得用户的请求参数时，可以利用下列方法：</div>
+      <div>request.getParameter(String name)</div>
+      <div>request.getParameterValues(String name)</div>
+      <div>在EL中则可以使用param和paramValues两者来取得数据。</div>
+      <div>${param.name}</div>
+      <div>${paramValues.name}</div>
+      <div>2.3其他隐含对象</div>
+      <div>cookie，要取得cookie中有一个设定名称为userCountry的值，可以使用${cookie.userCountry}；</div>
+      <div>header和headerValues，header
+      储存用户浏览器和服务端用来沟通的数据，要取得用户浏览器的版本，可以使用${header["User-Agent"]}；</div>
+      <div>initParam，取得设定web站点的环境参数(Context)，一般的方法String userid =
+      (String)application.getInitParameter("userid");，可以使用
+      ${initParam.userid}来取得名称为userid。</div>
+      <div>pageContext，取得其他有关用户要求或页面的详细信息。</div>
+      <div>${pageContext.request.queryString} &nbsp;
+      &nbsp; &nbsp; &nbsp;
+      取得请求的参数字符串</div>
+      <div>${pageContext.request.requestURL} &nbsp;
+      &nbsp; &nbsp; &nbsp;
+      取得请求的URL，但不包括请求之参数字符串</div>
+      <div>${pageContext.request.contextPath} &nbsp;
+      &nbsp; &nbsp; &nbsp; 服务的web
+      application 的名称</div>
+      <div>${pageContext.request.method} &nbsp;
+      &nbsp; &nbsp; &nbsp;
+      &nbsp; 取得HTTP 的方法(GET、POST)</div>
+      <div>${pageContext.request.protocol} &nbsp;
+      &nbsp; &nbsp; &nbsp;
+      取得使用的协议(HTTP/1.1、HTTP/1.0)</div>
+      <div>${pageContext.request.remoteUser} &nbsp;
+      &nbsp; &nbsp; &nbsp;
+      取得用户名称</div>
+      <div>${pageContext.request.remoteAddr } &nbsp;
+      &nbsp; &nbsp; &nbsp; 取得用户的IP
+      地址</div>
+      <div>${pageContext.session.new} &nbsp;
+      &nbsp; &nbsp; &nbsp;
+      &nbsp; &nbsp; 判断session 是否为新的</div>
+      <div>${pageContext.session.id} &nbsp;
+      &nbsp; &nbsp; &nbsp;
+      &nbsp; &nbsp; &nbsp; 取得session
+      的ID</div>
+      <div>${pageContext.servletContext.serverInfo} &nbsp;
+      取得主机端的服务信息</div>
+      
+      <div>三、El函数</div>
+      <div>语法：ns:function( arg1, arg2, arg3 …. argN)</div>
+      <div>需要使用taglib
+      指令导入标签描述文件（tld文件这里的用法与JSTL相似，文件内容有所不同），ns为前置名称(prefix)。例：</div>
+      <div>&lt;%@ taglib prefix="fn"
+      uri="http://java.sun.com/jsp/jstl/functions"
+      %&gt;</div>
+      <div>${fn: length("test")}</div>
+      <div>tld文件内容如下：</div>
+      <div>&lt;?xml version="1.0" encoding="UTF-8"
+      ?&gt;</div>
+      
+      <div>&lt;taglib
+      xmlns="http://java.sun.com/xml/ns/j2ee"</div>
+      <div>xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"</div>
+      <div>xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee
+      http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd"</div>
+      <div>version="2.0"&gt;</div>
+      
+      <div>&lt;description&gt;JSTL
+      1.1 functions
+      library&lt;/description&gt;</div>
+      <div>&lt;display-name&gt;JSTL
+      functions&lt;/display-name&gt;</div>
+      <div>&lt;tlib-version&gt;1.1&lt;/tlib-version&gt;</div>
+      <div>&lt;short-name&gt;fn&lt;/short-name&gt;</div>
+      <div>&lt;uri&gt;http://java.sun.com/jsp/jstl/functions&lt;/uri&gt;</div>
+      
+      <div>&lt;function&gt;</div>
+      <div>&lt;description&gt;</div>
+      <div>Returns the number of items in a collection, or
+      the number of characters in a string.</div>
+      <div>&lt;/description&gt;</div>
+      <div>&lt;name&gt;length&lt;/name&gt;
+      &nbsp;
+      &nbsp;&lt;function-class&gt;org.apache.taglibs.standard.functions.Functions&lt;/function-class&gt;</div>
+      <div>&lt;function-signature&gt;int
+      length(java.lang.Object)&lt;/function-signature&gt;</div>
+      <div>&lt;example&gt;</div>
+      <div>You have ${fn:length(shoppingCart.products)} in
+      your shopping cart.</div>
+      <div>&lt;/example&gt;</div>
+      <div>&lt;/function&gt;</div>
+      <div>&lt;/taglib&gt;</div>
+      </div>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner wrap">
+    <span>Doraemonls<span class="footer-dot">.</span> · 2026</span>
+    <a class="to-top" href="#top">回到顶部 ↑</a>
+    <span>Hosted on GitHub Pages</span>
+  </div>
+</footer>
+</body>
+</html>

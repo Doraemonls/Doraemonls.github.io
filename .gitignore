@@ -10,10 +10,18 @@ Desktop.ini
 *.swp
 *~
 
-# Local scratch
+# Local scratch (screenshots, probes, backups)
+.work/
 *.log
 .claude/
 CLAUDE.md
+__pycache__/
 
 # Local design notes (not published)
 docs/
+
+# Local credentials (never commit)
+.sina_cookie.txt
+
+# Private blog posts (job search / family / hometown) - never publish
+_private/

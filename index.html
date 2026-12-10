@@ -14,7 +14,9 @@
 <style>
   /* Theme: "Pocket Pop" = Pocket Field Notes, turned up. Saturated colour
      blocks, ink outlines, hard sticker shadows, gentle CSS-only motion. */
+  /* theme:tokens:start — generated from scripts/theme/tokens.css by scripts/build_blog.py; edit that file, not this block */
   :root {
+    /* ---- palette ("Pocket Pop") ---- */
     --ink: #14213d;
     --paper: #fff8e7;
     --surface: #ffffff;
@@ -29,12 +31,29 @@
     --leaf-dark: #0f5a43;   /* white text 8.2:1 */
     --muted: #55607a;       /* on paper 5.9:1 */
     --on-leaf: #d8efe4;     /* on leaf-dark 6.8:1 */
+    --on-color: #ffffff;    /* text on blue, leaf-dark and ink blocks */
+    --dot: rgba(255, 255, 255, 0.15);         /* dot grid on coloured bands */
+    --rule: rgba(20, 33, 61, 0.35);           /* dashed dividers in lists */
+    --photo-placeholder: #e9e2cf;             /* shown while a photo loads */
+
+    /* ---- lines and sticker shadows ---- */
     --line: 3px solid var(--ink);
     --pop: 6px 6px 0 var(--ink);
     --pop-lg: 10px 10px 0 var(--ink);
+
+    /* ---- type (system fonts only; no web fonts) ---- */
     --sans: "Avenir Next", Avenir, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+    /* ---- blog layout knobs ---- */
+    --measure: 40rem;                         /* text column, about 36 CJK characters per line */
+    --body-size: 18px;                        /* article text */
+    --body-leading: 1.95;
+    --band-pad: 30px 0 34px;                  /* blue title band: top / bottom padding */
+    --band-title-size: clamp(30px, 4.6vw, 46px);
+    --band-gap: 14px;                         /* space between crumbs, sticker, title, chips */
   }
+  /* theme:tokens:end */
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -59,7 +78,7 @@
     padding: 10px 16px;
     border-radius: 999px;
     background: var(--ink);
-    color: white;
+    color: var(--on-color);
     text-decoration: none;
     transform: translateY(-160%);
   }
@@ -125,7 +144,7 @@
   .chip-link span { transition: transform 160ms ease; }
   .chip-link:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
   .chip-link:hover span { transform: translate(2px, -2px); }
-  .chip-link.solid { background: var(--blue); color: #fff; }
+  .chip-link.solid { background: var(--blue); color: var(--on-color); }
   .squiggle { position: relative; white-space: nowrap; }
   .squiggle svg { position: absolute; left: 0; bottom: -0.2em; width: 100%; height: 0.3em; overflow: visible; color: var(--coral); }
 
@@ -161,15 +180,16 @@
   .top-nav a:nth-child(1):hover { background: var(--sun); }
   .top-nav a:nth-child(2):hover { background: var(--mint); }
   .top-nav a:nth-child(3):hover { background: var(--pink); }
+  .top-nav a:nth-child(4):hover { background: var(--sky); }
 
   /* ---------- hero ---------- */
-  .hero-band { position: relative; overflow: hidden; background: var(--blue); color: #fff; }
+  .hero-band { position: relative; overflow: hidden; background: var(--blue); color: var(--on-color); }
   .hero-band::before,
   .notes-band::before {          /* dot grid */
     position: absolute;
     inset: 0;
     content: "";
-    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.4px, transparent 1.6px);
+    background-image: radial-gradient(var(--dot) 1.4px, transparent 1.6px);
     background-size: 22px 22px;
   }
   .burst {
@@ -294,7 +314,7 @@
   .ticker-group { display: flex; flex-shrink: 0; align-items: center; gap: 28px; margin: 0; padding: 16px 14px; list-style: none; }
   .ticker-group li { font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
   .ticker-group li.star { color: var(--coral); }
-  .ticker-group li.zh { color: #fff; letter-spacing: 0.1em; }
+  .ticker-group li.zh { color: var(--on-color); letter-spacing: 0.1em; }
 
   /* ---------- sections ---------- */
   .section { padding-block: 116px; }
@@ -387,7 +407,7 @@
     letter-spacing: -0.05em;
   }
   .word-cards span:nth-child(1) { transform: rotate(-6deg); }
-  .word-cards span:nth-child(2) { background: var(--blue); color: #fff; transform: rotate(3deg) translateY(10px); }
+  .word-cards span:nth-child(2) { background: var(--blue); color: var(--on-color); transform: rotate(3deg) translateY(10px); }
   .word-cards span:nth-child(3) { background: var(--pink); font-size: 40px; transform: rotate(-2deg); }
   .gems { display: grid; grid-template-columns: repeat(6, 26px); gap: 6px; }
   .gems i { height: 26px; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); }
@@ -426,7 +446,7 @@
   .frames span:nth-child(2) b { background: var(--sun); }
 
   /* ---------- field notes ---------- */
-  .notes-band { position: relative; overflow: hidden; background: var(--leaf-dark); color: #fff; }
+  .notes-band { position: relative; overflow: hidden; background: var(--leaf-dark); color: var(--on-color); }
   .notes-band .sticker-label { background: var(--mint); }
   .notes-layout {
     position: relative;
@@ -437,7 +457,7 @@
   }
   .notes-copy h2 { margin: 0; font-size: clamp(2.7rem, 6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.06em; text-shadow: 5px 5px 0 var(--ink); }
   .notes-copy > p:not(.sticker-label) { max-width: 520px; margin: 28px 0 0; color: var(--on-leaf); font-size: 17px; }
-  .notes-band .button { margin-top: 34px; }
+  .notes-actions { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 34px; }
   .field-notes { position: relative; min-height: 400px; }
   .field-note {
     position: absolute;
@@ -496,7 +516,7 @@
     transition: transform 170ms ease, box-shadow 170ms ease;
   }
   .social-link:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
-  .social-link.gh { background: var(--ink); color: #fff; }
+  .social-link.gh { background: var(--ink); color: var(--on-color); }
   .social-link.bili { background: var(--sky); }
   .social-link.wb { background: var(--sun); }
   .social-icon { width: 40px; height: 40px; fill: currentColor; }
@@ -568,7 +588,7 @@
     .site-header { min-height: 64px; }
     .brand { font-size: 18px; }
     .top-nav { gap: 6px; }
-    .top-nav a { padding-inline: 11px; font-size: 13px; }
+    .top-nav a { padding-inline: 11px; font-size: 13px; white-space: nowrap; }
     .burst { top: -110px; right: -150px; width: 320px; height: 320px; }
     .leaf-shape { width: 80px; height: 130px; bottom: -40px; }
     .hero { gap: 40px; padding-block: 52px 80px; }
@@ -595,6 +615,17 @@
     .elsewhere { padding-block: 84px 72px; }
     .footer-inner { flex-direction: column; align-items: flex-start; justify-content: center; }
   }
+  @media (max-width: 420px) {          /* four nav pills + brand on small phones */
+    .brand { font-size: 17px; }
+    .top-nav { gap: 5px; }
+    .top-nav a { padding-inline: 8px; font-size: 12px; }
+  }
+  @media (max-width: 340px) {
+    .site-header { gap: 8px; }
+    .brand { font-size: 16px; }
+    .top-nav { gap: 4px; }
+    .top-nav a { padding-inline: 6px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -612,6 +643,7 @@
       <a href="#work">作品</a>
       <a href="#notes">观察</a>
       <a href="#elsewhere">链接</a>
+      <a href="blog/index.html">博客</a>
     </nav>
   </header>
 </div>
@@ -726,10 +758,15 @@
       <div class="notes-copy">
         <p class="sticker-label">02 · Field notes</p>
         <h2 id="notes-title">写代码<br>之外。</h2>
-        <p>平时随手拍的，都放在 B 站。</p>
-        <a class="button" href="https://space.bilibili.com/2455068">去 B 站看看
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13.2 5.2 6.8 6.8-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg>
-        </a>
+        <p>平时随手拍的放在 B 站，早年写的博客搬回了这里。</p>
+        <div class="notes-actions">
+          <a class="button" href="https://space.bilibili.com/2455068">去 B 站看看
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13.2 5.2 6.8 6.8-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg>
+          </a>
+          <a class="button white" href="blog/index.html">翻翻旧博客
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13.2 5.2 6.8 6.8-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg>
+          </a>
+        </div>
       </div>
       <div class="field-notes" aria-label="记录主题">
         <article class="field-note">
