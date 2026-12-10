@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAVA正则表达式 — Doraemonls 的博客</title>
+<meta name="description" content="JAVA正则表达式：Doraemonls 的旧博客文章，原发于 2010-11-07。">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body class="post-page">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<div class="site-bar">
+  <header class="site-header wrap">
+    <a class="brand" href="../../index.html" aria-label="Doraemonls 首页">Doraemonls<span class="brand-mark">.</span></a>
+    <nav class="top-nav" aria-label="主要导航">
+      <a href="../../index.html">主页</a>
+      <a href="../../blog/index.html" aria-current="page">博客</a>
+    </nav>
+  </header>
+</div>
+<main id="main-content">
+  <header class="post-header post-frame wrap" id="top">
+    <div class="post-heading">
+      <h1 id="post-title">JAVA正则表达式</h1>
+      <p class="post-date"><time datetime="2010-11-07">2010-11-07</time></p>
+    </div>
+  </header>
+
+  <div class="post-layout post-frame wrap">
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-back" href="../index.html#post-2010-11-07-sina-lv68">← 全部文章</a>
+      <a class="post-nav-card prev" href="2010-10-20-sina-lhe8.html" rel="prev"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">《巴别塔之犬》</span><time class="post-nav-date" datetime="2010-10-20">2010-10-20</time></a>
+      <a class="post-nav-card next" href="2010-11-23-sina-mdhj.html" rel="next"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">猫眼看减肥</span><time class="post-nav-date" datetime="2010-11-23">2010-11-23</time></a>
+      <a class="post-nav-top" href="#top">回到顶部 ↑</a>
+    </nav>
+    <article class="post" aria-labelledby="post-title">
+      <div class="prose">
+      <p class="lead">正则表达式是JDK
+      1.4的新功能，但是对sed和awk这样的Unix的标准实用工具，以及Python，Perl之类的语言来讲，它早就已经成为其不可或缺的组成部分了(有人甚至认为，它还是Perl能大获成功的最主要的原因)。单从技术角度来讲，正则表达式只是一种处理字符串的工具(过去Java 
+      这个任务是交由String，StringBuffer以及StringTokenizer处理的)，常常和I/O一起使用。</p>
+      <p>正则表达式是一种功能强大但又非常灵活的文本处理工具。它能让你用编程的方式来描述复杂的文本模式，然后在字符串里把它找出来。一旦你找到了这种模式，你就能随心所欲地处理这些文本了。虽然初看起来正则表达式的语法有点让人望而生畏，但它提供了一种精练的动态语言，使我们能用一种通用的方式来解决各种字符串的问题，包括匹配，选择，编辑以及校验。要想全面地掌握怎样构建正则表达式，可以参考K文档的java.util.regex的Pattern类的文档。</p>
+      <p>1.1字符</p>
+      <p>B &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      字符B</p>
+      <p>\xhh &nbsp;&nbsp;&nbsp;&nbsp;
+      16进制值0xhh所表示的字符</p>
+      <p>\uhhhh 16进制值0xhhhh所表示的Unicode字符</p>
+      <p>\t &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Tab</p>
+      <p>\n &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      换行符</p>
+      <p>\r &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      回车符</p>
+      <p>\f &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      换页符</p>
+      <p>\e &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      Escape</p>
+      <p>1.2字符集</p>
+      <p>正则表达式的强大体现在它能定义字符集(character
+      class)。下面是一些最常见的字符集及其定义的方式，此外还有一些预定义的字符集：</p>
+      <p>.&nbsp; 
+      表示任意一个字符</p>
+      <p>[abc]&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      表示字符a，b，c中的任意一个(与a|b|c相同)</p>
+      <p>[^abc]&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      除a，b，c之外的任意一个字符(否定)</p>
+      <p>[a-zA-Z]&nbsp; &nbsp;&nbsp;
+      
+      从a到z或A到Z当中的任意一个字符(范围)</p>
+      <p>[abc[hij]]&nbsp; &nbsp;&nbsp;
+      a,b,c,h,i,j中的任意一个字符(与a|b|c|h|i|j相同)(并集)</p>
+      <p>[a-z&amp;&amp;[hij]]&nbsp;
+      h,i,j中的一个(交集)</p>
+      <p>\s&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      空格字符(空格键, tab, 
+      换行, 
+      换页, 
+      回车)</p>
+      <p>\S&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      非空格字符([^\s])</p>
+      <p>\d&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      一个数字，也就是[0-9]</p>
+      <p>\D&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      一个非数字的字符，也就是[^0-9]</p>
+      <p>\w&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      一个单词字符(word character)，即[a-zA-Z_0-9]</p>
+      <p>\W&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      一个非单词的字符，[^\w]</p>
+      <p>如果你用过其它语言的正则表达式，那么你一眼就能看出反斜杠的与众不同。在其它语言里，"\\"的意思是"我只是要在正则表达式里插入一个反斜杠。没什么特别的意思。"但是在Java里，"\\"的意思是"我要插入一个正则表达式的反斜杠，所以跟在它后面的那个字符的意思就变了。"举例来说，如果你想表示一个或更多的"单词字符"，那么这个正则表达式就应该是"\\w+"。如果你要插入一个反斜杠，那就得用"\\\\"。不过像换行，跳格之类的还是只用一根反斜杠："\n\t"。</p>
+      <p>1.3逻辑运算符</p>
+      <p>XY X 
+      后面跟着 Y</p>
+      <p>X|Y X或Y</p>
+      <p>(X) 
+      一个"要匹配的组(capturing group)". 
+      以后可以用\i来表示第i个被匹配的组。</p>
+      <p>1.4边界匹配符</p>
+      <p>^&nbsp; 
+      一行的开始</p>
+      <p>$&nbsp; 
+      一行的结尾</p>
+      <p>\b&nbsp; 
+      一个单词的边界</p>
+      <p>\B&nbsp; 
+      一个非单词的边界</p>
+      <p>\G&nbsp; 
+      前一个匹配的结束</p>
+      <p>举一个具体一些的例子。下面这些正则表达式都是合法的，而且都能匹配"Rudolph"：</p>
+      <p>Rudolph</p>
+      <p>[rR]udolph</p>
+      <p>[rR][aeiou][a-z]ol.*</p>
+      <p>R.*</p>
+      <p>1.5数量表示符</p>
+      <p>"数量表示符(quantifier)"的作用是定义模式应该匹配多少个字符。</p>
+      <p>Greedy(贪婪的)：
+      
+      除非另有表示，否则数量表示符都是greedy的。Greedy的表达式会一直匹配下去，直到匹配不下去为止。(如果你发现表达式匹配的结果与预期的不符)，很有可能是因为，你以为表达式会只匹配前面几个字符，而实际上它是greedy的，因此会一直匹配下去。</p>
+      <p>Reluctant(勉强的)：
+      
+      用问号表示，它会匹配最少的字符。也称为lazy, minimal
+      matching, non-greedy, 
+      或ungreedy。</p>
+      <p>Possessive(占有的)：
+      
+      目前只有Java支持(其它语言都不支持)。它更加先进，所以你可能还不太会用。用正则表达式匹配字符串的时候会产生很多中间状态，(一般的匹配引擎会保存这种中间状态，)这样匹配失败的时候就能原路返回了。占有型的表达式不保存这种中间状态，因此也就不会回头重来了。它能防止正则表达式的失控，同时也能提高运行的效率。</p>
+      <p>X?&nbsp; X??&nbsp; X?+&nbsp; 
+      匹配一个或零个X</p>
+      <p>X*&nbsp; X*?&nbsp; X*+&nbsp; 
+      匹配零或多个X</p>
+      <p>X+&nbsp; X+?&nbsp; X++&nbsp; 
+      匹配一个或多个X</p>
+      <p>X{n}&nbsp; X{n}?&nbsp; X{n}+&nbsp; 
+      匹配正好n个X</p>
+      <p>X{n,}&nbsp; X{n,}?&nbsp; X{n,}+&nbsp; 
+      匹配至少n个X</p>
+      <p>X{n,m}&nbsp; X{n,m}?&nbsp; X{n,m}+&nbsp; 
+      匹配至少n个，至多m个X</p>
+      <p>abc+</p>
+      <p>似乎这个表达式能匹配一个或若干个'abc'，但是如果你真的用它去匹配'abcabcabc'的话，实际上只会找到三个字符。因为这个表达式的意思是'ab'后边跟着一个或多个'c'。要想匹配一个或多个完整的'abc'，你应该这样：</p>
+      <p>(abc)+ 
+      。</p>
+      </div>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner wrap">
+    <span>Doraemonls<span class="footer-dot">.</span> · 2026</span>
+    <a class="to-top" href="#top">回到顶部 ↑</a>
+    <span>Hosted on GitHub Pages</span>
+  </div>
+</footer>
+</body>
+</html>
