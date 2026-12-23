@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Theme tokens: the ONE place to change colours, fonts, shadows and sizes.
+   Used by the homepage (copied into index.html between the theme:tokens markers)
+   and by every blog page (bundled into blog/blog.css).
+   After editing, run:  python scripts/build_blog.py
+   ========================================================================== */
+:root {
+  /* ---- palette ("Pocket Pop") ---- */
+  --ink: #14213d;
+  --paper: #fff8e7;
+  --surface: #ffffff;
+  --blue: #1d5fd1;        /* white text 5.8:1 */
+  --blue-dark: #1a56c4;   /* text on paper 6.2:1 */
+  --sky: #7fc8ff;
+  --sun: #ffd23f;
+  --coral: #ff6b4a;       /* ink text only (5.7:1) */
+  --coral-dark: #b93a1f;  /* text on paper 5.4:1 */
+  --pink: #ff8fb1;
+  --mint: #9be3c4;
+  --leaf-dark: #0f5a43;   /* white text 8.2:1 */
+  --muted: #55607a;       /* on paper 5.9:1 */
+  --on-leaf: #d8efe4;     /* on leaf-dark 6.8:1 */
+  --on-color: #ffffff;    /* text on blue, leaf-dark and ink blocks */
+  --dot: rgba(255, 255, 255, 0.15);         /* dot grid on coloured bands */
+  --rule: rgba(20, 33, 61, 0.35);           /* dashed dividers in lists */
+  --photo-placeholder: #e9e2cf;             /* shown while a photo loads */
+
+  /* ---- lines and sticker shadows ---- */
+  --line: 3px solid var(--ink);
+  --pop: 6px 6px 0 var(--ink);
+  --pop-lg: 10px 10px 0 var(--ink);
+
+  /* ---- type (system fonts only; no web fonts) ---- */
+  --sans: "Avenir Next", Avenir, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* ---- blog layout knobs ---- */
+  --measure: 40rem;                         /* text column, about 36 CJK characters per line */
+  --body-size: 18px;                        /* article text */
+  --body-leading: 1.95;
+  --band-pad: 30px 0 34px;                  /* blue title band: top / bottom padding */
+  --band-title-size: clamp(30px, 4.6vw, 46px);
+  --band-gap: 14px;                         /* space between crumbs, sticker, title, chips */
+}
