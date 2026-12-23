@@ -12,7 +12,7 @@ Writes  blog/index.html            continuous list of every post, newest first, 
         preview/blog-list-cards.html   demo of list option L2 "card wall" (plan M3), noindex; blog/index.html is option L1
         index.html                 the homepage's :root block is replaced with tokens.css (between theme:tokens markers),
                                    so the homepage stays a single self-contained file but shares the same theme
-Images stay in assets/blog/<slug>/ and are referenced relatively, so the pages work from disk and on GitHub Pages.
+Images stay in assets/blog/<year>/ and are referenced relatively, so the pages work from disk and on GitHub Pages.
 
 Publishing in batches: a public post with "draft": true in posts.json is left out of the build (no page, not in the list,
 skipped by previous/next). It stays public in the privacy sense; remove the flag and rebuild to publish it.
@@ -236,6 +236,9 @@ def post_page(post, older, newer, body):
   </div>
 </main>'''
     desc = f'{post["title"]}：{site["brand"]} 的旧博客文章，原发于 {post["date"]}。'
+    if post.get('source') == 'original':
+        genre = '读书笔记' if kind_key(post) == 'reading' else '随笔'
+        desc = f'{post["title"]}：{site["brand"]} 的{genre}，{post["date"]}。'
     return page(f'{esc(post["title"])} — {esc(site["brand"])} 的博客', esc(desc), main, depth=2, body_class='post-page')
 
 

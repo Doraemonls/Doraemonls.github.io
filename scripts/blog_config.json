@@ -11,7 +11,7 @@
     "title": "博客",
     "posts_label": "全部文章，按时间从新到旧",
     "html_title": "博客 — Doraemonls",
-    "description": "Doraemonls 的博客：影评、书评和读后感，写于 2010 至 2018 年。"
+    "description": "Doraemonls 的博客：影评、书评、读书笔记和随笔，按时间从新到旧排列。"
   },
   "cards_demo": {
     "_comment": "Plan M3 option L2 (card wall). Written to preview/blog-list-cards.html for comparison with the L1 timeline at blog/index.html.",

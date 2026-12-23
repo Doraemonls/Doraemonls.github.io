@@ -17,3 +17,11 @@ CLAUDE.md
 
 # Local design notes (not published)
 docs/
+
+# Local-only blog archives, review notes and previews
+/_private/
+/.work/
+/preview/
+/blog-article-inventory.md
+/.sina_cookie.txt
+__pycache__/
